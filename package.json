@@ -43,7 +43,7 @@
   "devDependencies": {
     "concurrently": "^10.1.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3"
+    "lint-staged": "^17.7.0"
   },
   "overrides": {
     "dompurify": "3.4.13",
