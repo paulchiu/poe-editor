@@ -11,9 +11,5 @@
       "pattern": "poe.paulchiu.net",
       "custom_domain": true,
     },
-    {
-      "pattern": "poemd.dev",
-      "custom_domain": true,
-    },
   ],
 }
