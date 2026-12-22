@@ -66,7 +66,7 @@ export function extractSnippet(content: string, maxLength = 80): string {
     }
   }
 
-  return 'A document on poemd.dev'
+  return 'A document on poe.paulchiu.net'
 }
 
 /**

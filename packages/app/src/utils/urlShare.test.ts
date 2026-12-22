@@ -38,8 +38,10 @@ describe('extractSnippet', () => {
   })
 
   it('returns default message when no content found', () => {
-    expect(extractSnippet('')).toBe('A document on poemd.dev')
-    expect(extractSnippet('# Only headings\n# Another heading')).toBe('A document on poemd.dev')
+    expect(extractSnippet('')).toBe('A document on poe.paulchiu.net')
+    expect(extractSnippet('# Only headings\n# Another heading')).toBe(
+      'A document on poe.paulchiu.net'
+    )
   })
 })
 
@@ -72,7 +74,7 @@ describe('encodePathSegment', () => {
 describe('generateShareableUrl', () => {
   beforeEach(() => {
     vi.stubGlobal('window', {
-      location: { origin: 'https://poemd.dev' },
+      location: { origin: 'https://poe.paulchiu.net' },
     })
   })
 
@@ -123,7 +125,7 @@ describe('generateShareableUrl', () => {
     const content = '# Title\n\nSnippet'
     const url = generateShareableUrl(content, 'untitled.md', '')
     expect(url).not.toContain('#')
-    expect(url).toBe('https://poemd.dev/title/snippet')
+    expect(url).toBe('https://poe.paulchiu.net/title/snippet')
   })
 
   it('appends hero query param from first markdown image', () => {
