@@ -2,7 +2,7 @@
 
 A Markdown editor with live preview, Vim keybindings, and custom text transformation pipelines. Documents persist in the URL, no accounts or storage required.
 
-[Try it now](https://poemd.dev)
+[Try it now](https://poe.paulchiu.net)
 
 ## Overview
 
@@ -123,20 +123,20 @@ To enable the release workflow to push changes back to the repository, a Deploy 
 
 1. Generate an SSH Key
 
-    ```bash
-    ssh-keygen -t ed25519 -C "github-actions[bot]" -f gh-deploy-key -N ""
-    ```
+   ```bash
+   ssh-keygen -t ed25519 -C "github-actions[bot]" -f gh-deploy-key -N ""
+   ```
 
 2. Add Public Key: Go to Repository Settings > Deploy Keys > Add deploy key.
-    - Title: `Release Action`.
-    - Key: Paste contents of `gh-deploy-key.pub`.
-    - Check "Allow write access" (Critical!).
+   - Title: `Release Action`.
+   - Key: Paste contents of `gh-deploy-key.pub`.
+   - Check "Allow write access" (Critical!).
 3. Add Private Key: Go to Repository Settings > Secrets and variables > Actions > New repository secret.
-    - Name: `DEPLOY_KEY`.
-    - Secret: Paste contents of `gh-deploy-key`.
+   - Name: `DEPLOY_KEY`.
+   - Secret: Paste contents of `gh-deploy-key`.
 4. Branch Protection: If the `main` branch has protection rules (e.g., requiring Pull Requests), you must allow the Deploy Key to bypass them.
-    - In Branch Protection settings for `main`, check "Allow specified actors to bypass required pull requests".
-    - Search for and add the Deploy Key (named `Release Action` above). .
+   - In Branch Protection settings for `main`, check "Allow specified actors to bypass required pull requests".
+   - Search for and add the Deploy Key (named `Release Action` above). .
 
 ## Manual Testing Features
 

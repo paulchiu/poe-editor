@@ -11,10 +11,10 @@ When a Poe document is shared on social media, this worker intercepts the reques
 Shared URLs use a clean, root-level format:
 
 ```
-https://poemd.dev/:title/:snippet#<content-hash>
+https://poe.paulchiu.net/:title/:snippet#<content-hash>
 ```
 
-Example: `https://poemd.dev/The-Raven/Once-upon-a-midnight-dreary#abc123...`
+Example: `https://poe.paulchiu.net/The-Raven/Once-upon-a-midnight-dreary#abc123...`
 
 ## Features
 

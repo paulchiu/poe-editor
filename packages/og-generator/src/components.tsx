@@ -101,7 +101,7 @@ export const OgImage = ({ splashSrc, config }: OgImageProps) => (
             opacity: 0.6,
           }}
         >
-          poemd.dev
+          poe.paulchiu.net
         </span>
       </div>
     </div>
