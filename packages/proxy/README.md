@@ -1,101 +1,68 @@
 # Poe Editor Proxy
 
-A Cloudflare Worker that handles dynamic Open Graph meta tags and root-level URL routing for shared documents.
+A Cloudflare Worker in front of [Poe Markdown Editor](../../README.md). It serves shared documents and adds Open Graph meta tags so links show a title and snippet when shared.
 
-## Overview
+## Shared links
 
-When a Poe document is shared on social media, this worker intercepts the request. It dynamically injects Open Graph meta tags pointing to pre-generated static images hosted by the app.
+Shared URLs put the title and snippet in the path and the compressed document in the fragment:
 
-### URL Structure
-
-Shared URLs use a clean, root-level format:
-
-```
+```text
 https://poe.paulchiu.net/:title/:snippet#<content-hash>
 ```
 
-Example: `https://poe.paulchiu.net/The-Raven/Once-upon-a-midnight-dreary#abc123...`
+For example: `https://poe.paulchiu.net/The-Raven/Once-upon-a-midnight-dreary#abc123...`
 
-## Features
+For these paths, the worker fetches the app's HTML and uses HTMLRewriter to add Open Graph and Twitter meta tags built from the title and snippet, plus the image from `?hero=<image-url>` when one is given. Path values are HTML-escaped before they go into the tags. Other requests are passed through to the app.
 
-- Dynamic Open Graph meta tag injection via HTMLRewriter for SEO and social sharing.
-- Root-level URL routing for clean, shareable links without query parameters.
-- Built-in XSS prevention through HTML escaping of all path parameters.
+## Environment variables
 
-## Environment Variables
-
-- `ENVIRONMENT`: Controls the development mode behavior.
-  - Development: Set to `"development"` to enable development features.
-  - Production: Leave unset or set to anything else.
+- `ORIGIN_URL`: where the worker fetches the app from. The `dev` environment in `wrangler.toml` sets it to `http://localhost:5173`. When it isn't set, the worker fetches the request's own URL.
 
 ## Development
 
-This package is part of a monorepo. Run all commands from the repository root:
+Run these from the repository root:
 
 ```bash
-# Install dependencies (from repo root)
 npm install
 
-# Start proxy dev server
-npm run dev:proxy
-
-# Or start both app and proxy
-npm run dev
+npm run dev:proxy   # proxy dev server
+npm run dev         # app and proxy together
 ```
 
-### Package-Specific Commands
-
-If running directly in this package:
+From this package directory:
 
 ```bash
 cd packages/proxy
 
-# Start local dev server (uses --env dev)
-npm run dev
+npm run dev           # local dev server (uses --env dev)
+npm run dev:remote    # remote dev server (uses --env dev)
 
-# Start remote dev server (uses --env dev)
-npm run dev:remote
+npm test              # watch mode
+npm run test:run      # run once
 
-# Run tests
-npm test              # Watch mode
-npm run test:run      # Run once
-
-# Deploy to Cloudflare Workers
-npm run deploy
+npm run deploy        # deploy to Cloudflare Workers
 ```
 
-## Configuration
+## Deployment
 
-### Automatic (Recommended)
+Cloudflare Workers Git integration deploys the worker on every push to `main`, with these settings:
 
-Configure Cloudflare Workers Git Integration:
+- Root Directory: `packages/proxy/`
+- Build Command: (leave empty)
+- Deploy Command: `npx wrangler deploy`
 
-1. Go to _Cloudflare Dashboard → Workers & Pages_
-2. Click _Create Application_
-3. Select _"Import a repository"_
-4. Connect your GitHub repo
-5. Configure:
-   - Root Directory: `packages/proxy/`
-   - Build Command: (leave empty)
-   - Deploy Command: `npx wrangler deploy`
+The Worker name in Cloudflare has to match `poe-editor-proxy`, the `name` in `wrangler.toml`.
 
-The worker will deploy automatically on every push to main.
-
-⚠️ The Worker name in Cloudflare must match `poe-editor-proxy` (as specified in `wrangler.toml`).
-
-### Manual
+To deploy by hand:
 
 ```bash
-# From repo root
-npm run deploy:proxy
-
-# Or from this package directory
-npm run deploy
+npm run deploy:proxy  # from the repo root
+npm run deploy        # from this package directory
 ```
 
-## Configuration
+## wrangler.toml
 
-The `wrangler.toml` enables compiled WASM imports (required for Workers' no-JIT environment):
+`wrangler.toml` turns on compiled WASM imports, which Workers need because they can't JIT-compile:
 
 ```toml
 compatibility_flags = ["nodejs_compat"]

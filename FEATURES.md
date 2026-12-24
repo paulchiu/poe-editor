@@ -1,6 +1,6 @@
 # Poe Markdown Editor Features
 
-Poe includes standard Markdown editor functionality and a set of unique features that are less common.
+Poe has the usual Markdown editor features, plus some that are less common.
 
 ## Common Markdown Editor Features
 
